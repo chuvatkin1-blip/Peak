@@ -6,14 +6,14 @@ $types = @{
   'free-bridge.js'='application/javascript; charset=utf-8'
   'sw.js'='application/javascript; charset=utf-8'
   'manifest.webmanifest'='application/manifest+json'
-  'icon-192.png'='image/png'
-  'icon-512.png'='image/png'
-  'icon-180.png'='image/png'
+  'icon-warm-192.png'='image/png'
+  'icon-warm-512.png'='image/png'
+  'icon-warm-180.png'='image/png'
   'exercise-data.js'='application/javascript; charset=utf-8'
   'picker.js'='application/javascript; charset=utf-8'
   'history-ui.js'='application/javascript; charset=utf-8'
-  'premium.css'='text/css; charset=utf-8'
-  'peak-mark.svg'='image/svg+xml'
+  'warm.css'='text/css; charset=utf-8'
+  'mark-warm.svg'='image/svg+xml'
 }
 $bind = if ($LoopbackOnly) { [System.Net.IPAddress]::Loopback } else { [System.Net.IPAddress]::Any }
 $listener = [System.Net.Sockets.TcpListener]::new($bind,8765)

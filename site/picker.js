@@ -21,7 +21,7 @@
     const options=exerciseOptions.filter(x=>(group==='all'||x.group===group)&&norm(x.name+' '+x.equipment).includes(q));
     const list=get('pickerList');list.replaceChildren();
     for(const x of options){
-      const b=document.createElement('button');b.type='button';b.className='picker-option';
+      const b=document.createElement('button');b.type='button';b.className='picker-option';b.setAttribute('aria-label',x.name);
       b.setAttribute('aria-pressed',String(selected.has(x.name)));
       const title=document.createElement('span'),sub=document.createElement('small'),check=document.createElement('i');
       title.textContent=x.name;sub.textContent=labels[x.group]+' · '+x.equipment;check.textContent=selected.has(x.name)?'✓':'+';
