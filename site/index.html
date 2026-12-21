@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PEAK PROJECT">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
 <title>PEAK PROJECT — Training</title>
 <style>
 :root{--bg:#081426;--panel:#10233d;--panel2:#173354;--text:#f4f8ff;--muted:#9fb3ca;--line:#244363;--accent:#55baff;--danger:#ff7777}
@@ -79,13 +79,14 @@ select option{background:#09182a;color:#fff}
 @media(min-width:700px){nav{justify-content:center}nav button{flex:0 1 92px}}
 
 </style>
+<link rel="stylesheet" href="./premium.css">
 </head>
 <body>
-<header><div class="brand">PEAK<span> PROJECT</span></div><div class="date" id="today"></div></header>
+<header><div class="brand"><img src="./peak-mark.svg" alt="Логотип PEAK"><div>PEAK <span>PROJECT</span></div></div><div class="date" id="today"></div></header>
 <main>
 <section class="page active" id="home">
-  <div class="eyebrow">PERSONAL TRAINING JOURNAL</div>
-  <h1>Выше<br>своего уровня.</h1><p class="muted" style="margin-top:7px">Тренируйся осознанно. Отслеживай прогресс.</p>
+  <div class="peak-hero"><div class="eyebrow">PEAK · TRAINING JOURNAL</div>
+  <h1>Выше<br>своего уровня.</h1><p>Личный журнал тренировок, питания и прогресса.</p></div>
   <div class="stats">
     <div class="stat"><small>Тренировок всего</small><strong id="totalWorkouts">0</strong></div>
     <div class="stat"><small>Упражнений записано</small><strong id="totalSets">0</strong></div>
@@ -168,7 +169,7 @@ select option{background:#09182a;color:#fff}
 </section>
 <section class="page" id="settings">
   <div class="eyebrow">ПРОФИЛЬ</div><h1>Настройки</h1>
-  <div class="card"><h2>О приложении</h2><p class="muted">PEAK PROJECT — твой личный тренировочный журнал. Записи хранятся локально в браузере на этом устройстве.</p><div class="row"><span class="muted">Версия</span><b>1.1 · Web</b></div></div>
+  <div class="card"><h2>О приложении</h2><p class="muted">PEAK PROJECT — твой личный тренировочный журнал. Записи хранятся локально в браузере на этом устройстве.</p><div class="row"><span class="muted">Версия</span><b>1.2 · Web</b></div></div>
   <div class="card"><h2>Данные</h2><p class="muted">Экспортируй резервную копию, чтобы не потерять историю.</p><button class="secondary wide" onclick="exportData()">Экспортировать данные</button><button class="secondary wide" style="margin-top:8px" onclick="$('backupFile').click()">Восстановить из копии</button><input id="backupFile" type="file" accept=".json,application/json" hidden onchange="importData(this)"><button class="secondary wide" style="margin-top:8px" onclick="clearData()">Удалить все данные</button></div>
 </section>
 </main>
@@ -383,4 +384,5 @@ render();renderNutrition();
 
 </script>
 <script src="free-bridge.js"></script>
+<script src="upgrade.js"></script>
 </body></html>
