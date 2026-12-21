@@ -11,7 +11,9 @@ $types = @{
   'icon-warm-180.png'='image/png'
   'exercise-data.js'='application/javascript; charset=utf-8'
   'picker.js'='application/javascript; charset=utf-8'
-  'history-ui.js'='application/javascript; charset=utf-8'
+  'history-v5.js'='application/javascript; charset=utf-8'
+  'muscle-groups.js'='application/javascript; charset=utf-8'
+  'groups.css'='text/css; charset=utf-8'
   'warm.css'='text/css; charset=utf-8'
   'mark-warm.svg'='image/svg+xml'
 }
