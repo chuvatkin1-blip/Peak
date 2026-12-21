@@ -9,13 +9,11 @@ $types = @{
   'icon-192.png'='image/png'
   'icon-512.png'='image/png'
   'icon-180.png'='image/png'
-  'upgrade.js'='application/javascript; charset=utf-8'
+  'exercise-data.js'='application/javascript; charset=utf-8'
+  'picker.js'='application/javascript; charset=utf-8'
+  'history-ui.js'='application/javascript; charset=utf-8'
   'premium.css'='text/css; charset=utf-8'
   'peak-mark.svg'='image/svg+xml'
-  'peak-cover.svg'='image/svg+xml'
-}
-Get-ChildItem -LiteralPath (Join-Path $site 'machines') -Filter '*.svg' -File | ForEach-Object {
-  $types[('machines/' + $_.Name)] = 'image/svg+xml'
 }
 $bind = if ($LoopbackOnly) { [System.Net.IPAddress]::Loopback } else { [System.Net.IPAddress]::Any }
 $listener = [System.Net.Sockets.TcpListener]::new($bind,8765)

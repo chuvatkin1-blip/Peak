@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111f">
+<meta name="theme-color" content="#f4efe6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PEAK PROJECT">
@@ -82,18 +82,18 @@ select option{background:#09182a;color:#fff}
 <link rel="stylesheet" href="./premium.css">
 </head>
 <body>
-<header><div class="brand"><img src="./peak-mark.svg" alt="Логотип PEAK"><div>PEAK <span>PROJECT</span></div></div><div class="date" id="today"></div></header>
+<header><div class="brand"><img src="./peak-mark.svg" alt="Логотип PEAK"><div>PEAK <span>PROJECT</span></div></div></header>
 <main>
 <section class="page active" id="home">
-  <div class="peak-hero"><div class="eyebrow">PEAK · TRAINING JOURNAL</div>
-  <h1>Выше<br>своего уровня.</h1><p>Личный журнал тренировок, питания и прогресса.</p></div>
+  <div class="peak-hero"><div class="eyebrow">ЛИЧНЫЙ ЖУРНАЛ</div>
+  <h1>Твой тренировочный журнал.</h1><p>Записывай подходы, следи за силой и планируй питание.</p></div>
   <div class="stats">
     <div class="stat"><small>Тренировок всего</small><strong id="totalWorkouts">0</strong></div>
     <div class="stat"><small>Упражнений записано</small><strong id="totalSets">0</strong></div>
   </div>
   <div class="eyebrow">БЫСТРЫЙ СТАРТ</div>
   <div class="card">
-    <div class="row"><div><span class="pill">СЕГОДНЯ</span><h2 style="margin:10px 0 4px">Новая тренировка</h2><div class="muted" style="font-size:13px">Добавь упражнения и запиши подходы</div></div><div style="font-size:30px">🏋️</div></div>
+    <div class="row"><div><span class="pill">СЕГОДНЯ</span><h2 style="margin:10px 0 4px">Новая тренировка</h2><div class="muted" style="font-size:13px">Добавь упражнения и запиши подходы</div></div></div>
     <button class="primary wide" style="margin-top:16px" onclick="showPage('workout')">Начать тренировку</button>
   </div>
   <div class="eyebrow">ПОСЛЕДНИЕ ЗАПИСИ</div><div class="card" id="recent"><div class="empty">Пока нет тренировок. Первая запись появится здесь.</div></div>
@@ -102,7 +102,7 @@ select option{background:#09182a;color:#fff}
   <div class="eyebrow">ТРЕНИРОВОЧНЫЙ ДНЕВНИК</div><h1>Тренировка</h1>
   <div class="card">
     <label>День программы</label><select id="planDay" onchange="loadPlan(this.value)"><option value="monday">Понедельник · A</option><option value="wednesday">Среда · B</option><option value="friday">Пятница · C</option><option value="saturday">Суббота · D</option><option value="rest-tuesday">Вторник · Отдых</option><option value="rest-thursday">Четверг · Отдых</option><option value="rest-sunday">Воскресенье · Отдых</option></select><div id="planHint" class="muted" style="font-size:12px;margin-top:8px">Упражнения и количество подходов уже заполнены по твоей программе.</div><label>Название тренировки</label><input id="workoutName" value="Понедельник · A" placeholder="Например, Верх тела">
-    <div class="row" style="margin-top:14px"><h2 style="margin:0">Упражнения</h2><button class="secondary small" onclick="addExercise()">＋ Добавить</button></div>
+    <div class="row" style="margin-top:14px"><h2 style="margin:0">Упражнения</h2><button class="secondary small" onclick="openExercisePicker()">＋ Выбрать</button></div>
     <div id="exerciseList"></div>
     <button class="primary wide" style="margin-top:15px" onclick="saveWorkout()">Сохранить тренировку</button>
   </div>
@@ -112,12 +112,6 @@ select option{background:#09182a;color:#fff}
     <div class="formgrid"><button class="secondary" onclick="setTimer(60)">60 сек</button><button class="secondary" onclick="setTimer(90)">90 сек</button></div>
     <button class="primary wide" style="margin-top:9px" id="timerBtn" onclick="toggleTimer()">Запустить</button>
   </div>
-</section>
-<section class="page" id="library">
-<div class="eyebrow">СПРАВОЧНИК</div><h1>База упражнений</h1>
-<p class="muted" style="font-size:13px">Выбери мышечную группу, затем упражнение — откроется техника выполнения.</p>
-<div class="card"><label>Поиск упражнения</label><input id="catalogSearch" placeholder="Например, жим лёжа" oninput="renderCatalog()"><div class="muscle-filters" id="muscleFilters"></div><div id="catalogList"></div></div>
-<div class="card" id="exerciseDetail" style="display:none"><button class="secondary small" onclick="closeExerciseDetail()">← К списку</button><h2 id="detailName" style="margin-top:14px"></h2><div id="detailTags"></div><div class="exercise-visual" id="detailImages"></div><div class="muted" id="detailImageNote" style="font-size:11px">Начальная и конечная позиции, если доступны.</div><h2 style="margin-top:18px">Техника выполнения</h2><ol class="instruction-list" id="detailInstructions"></ol><div class="muted" id="detailTip" style="font-size:12px;margin:12px 0"></div><button class="primary wide" onclick="addSelectedExercise()">＋ Добавить в тренировку</button></div>
 </section>
 <section class="page" id="progress">
   <div class="eyebrow">АНАЛИТИКА</div><h1>Прогресс</h1>
@@ -130,7 +124,7 @@ select option{background:#09182a;color:#fff}
       <button class="secondary small" data-range="30" onclick="setChartRange(30,this)">30 дней</button>
       <button class="secondary small" data-range="36500" onclick="setChartRange(36500,this)">Всё время</button>
     </div>
-    <div class="chart-wrap"><canvas id="progressChart" width="600" height="300"></canvas><div class="chart-legend"><span id="chartCaption">Максимальный вес в подходе</span><span id="chartCount">0 записей</span></div></div>
+    <div class="chart-wrap"><canvas id="progressChart" width="600" height="300"></canvas><div class="chart-legend"><span id="chartCaption">Максимальный вес в подходе</span><span id="chartCount"></span></div></div>
     <div class="muted" id="chartInsight" style="font-size:12px;margin-top:10px">Сохрани несколько тренировок, чтобы увидеть динамику.</div>
   </div>
   <div class="card"><h2>Замеры тела</h2><div class="formgrid"><div><label>Вес, кг</label><input id="bodyWeight" type="number" step="0.1" placeholder="Например, 80"></div><div><label>Талия, см</label><input id="waist" type="number" step="0.1" placeholder="Например, 78"></div></div><button class="primary wide" style="margin-top:12px" onclick="saveMeasure()">Сохранить замер</button><div id="measureHistory" style="margin-top:10px"></div></div>
@@ -140,7 +134,7 @@ select option{background:#09182a;color:#fff}
   <div class="eyebrow">ДНЕВНИК ПИТАНИЯ</div><h1>Питание</h1>
   <p class="muted" style="font-size:13px">Дневник питания и сводка нутриентов за день.</p>
   <div class="card">
-    <div class="row"><h2 style="margin:0">FatSecret</h2><span class="pill">ИНТЕГРАЦИЯ</span></div><p class="note"><a href="https://www.fatsecret.com/" style="color:#65c7ff" target="_blank" rel="noopener noreferrer">Данные питания от fatsecret</a></p>
+    <div class="row"><h2 style="margin:0">FatSecret</h2><span class="pill">ИНТЕГРАЦИЯ</span></div><p class="note"><a href="https://www.fatsecret.com/" style="color:#90452e" target="_blank" rel="noopener noreferrer">Данные питания от fatsecret</a></p>
     <div class="status-line" style="margin:12px 0"><span class="status-dot"></span><span id="fatsecretStatus">Не подключено</span></div>
     <p class="note">Подключение доступно после настройки сервера FatSecret в профиле. Дневник можно заполнять вручную без подключения.</p>
     
@@ -169,17 +163,16 @@ select option{background:#09182a;color:#fff}
 </section>
 <section class="page" id="settings">
   <div class="eyebrow">ПРОФИЛЬ</div><h1>Настройки</h1>
-  <div class="card"><h2>О приложении</h2><p class="muted">PEAK PROJECT — твой личный тренировочный журнал. Записи хранятся локально в браузере на этом устройстве.</p><div class="row"><span class="muted">Версия</span><b>1.2 · Web</b></div></div>
+  <div class="card"><h2>О приложении</h2><p class="muted">PEAK PROJECT — твой личный тренировочный журнал. Записи хранятся локально в браузере на этом устройстве.</p><div class="row"><span class="muted">Версия</span><b>1.3 · Web</b></div></div>
   <div class="card"><h2>Данные</h2><p class="muted">Экспортируй резервную копию, чтобы не потерять историю.</p><button class="secondary wide" onclick="exportData()">Экспортировать данные</button><button class="secondary wide" style="margin-top:8px" onclick="$('backupFile').click()">Восстановить из копии</button><input id="backupFile" type="file" accept=".json,application/json" hidden onchange="importData(this)"><button class="secondary wide" style="margin-top:8px" onclick="clearData()">Удалить все данные</button></div>
 </section>
 </main>
 <nav>
-<button class="active" data-page="home" onclick="showPage('home')"><span class="ico">⌂</span>Главная</button>
-<button data-page="workout" onclick="showPage('workout')"><span class="ico">＋</span>Тренировка</button>
-<button data-page="nutrition" onclick="showPage('nutrition')"><span class="ico">◉</span>Питание</button>
-<button data-page="library" onclick="showPage('library')"><span class="ico">▤</span>База</button>
-<button data-page="progress" onclick="showPage('progress')"><span class="ico">↗</span>Прогресс</button>
-<button data-page="settings" onclick="showPage('settings')"><span class="ico">⚙</span>Профиль</button>
+<button class="active" data-page="home" onclick="showPage('home')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H5V10"/><path d="M9 20v-7h6v7"/></svg></span>Главная</button>
+<button data-page="workout" onclick="showPage('workout')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10"/></svg></span>Тренировка</button>
+<button data-page="nutrition" onclick="showPage('nutrition')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-6-4-9-8-7-13 5 0 7 3 7 8 0-7 3-11 8-12 1 7-2 12-8 17Z"/></svg></span>Питание</button>
+<button data-page="progress" onclick="showPage('progress')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-5 4 3 5-8"/></svg></span>Прогресс</button>
+<button data-page="settings" onclick="showPage('settings')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8"/></svg></span>Профиль</button>
 </nav>
 
 <script>
@@ -190,13 +183,12 @@ try { data=normalizeData(JSON.parse(localStorage.getItem('irontrack')||'{}')); }
 catch(err) { data=emptyData(); console.warn('Не удалось прочитать локальные данные',err); }
 data.foods=data.foods||[];data.recovery=data.recovery||[];data.energy=data.energy||{};data.activity=data.activity||{};data.nutritionTargets=data.nutritionTargets||{};data.energy.phase=data.energy.phase||'maintenance';
 let timerSeconds=90,timerInterval=null;
-$('today').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 function persist(){
  try {localStorage.setItem('irontrack',JSON.stringify(data));}
  catch(err){alert('Не удалось сохранить данные на устройстве. Экспортируй резервную копию.');return false;}
  render();return true;
 }
-function showPage(id){if(['recovery','energy'].includes(id))return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='progress')render();if(id==='library')initCatalog();if(id==='nutrition')renderNutrition();}
+function showPage(id){if(!['home','workout','nutrition','progress','settings'].includes(id))return;window.scrollTo(0,0);document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='progress')render();if(id==='nutrition')renderNutrition();}
 function addExercise(name='',sets=3,reps=10,weight=''){
  const wrap=document.createElement('div');wrap.className='exercise';
  wrap.innerHTML=`<div class="row"><b>Упражнение</b><button class="secondary small remove-ex" type="button">Убрать</button></div>
@@ -289,6 +281,8 @@ function setChartRange(days,button){
  renderChart();
 }
 function renderChart(){
+ const wrap=document.querySelector('#chartPanel .chart-wrap'),legend=document.querySelector('#chartPanel .chart-legend');
+ wrap.hidden=true;legend.hidden=true;$('chartCount').textContent='';
  const select=$('chartExercise'), summaries=progressionSummary();
  const old=select.value;
  select.innerHTML=summaries.length?summaries.map(x=>`<option value="${escapeHtml(x.name)}">${escapeHtml(x.name)}</option>`).join(''):'<option value="">Пока нет данных</option>';
@@ -297,37 +291,27 @@ function renderChart(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
  const name=select.value;
  const item=summaries.find(x=>x.name===name);
- if(!item){$('chartCount').textContent='0 записей';$('chartInsight').textContent='Сохрани несколько тренировок, чтобы увидеть динамику.';return}
+ if(!item){$('chartInsight').textContent='Сохрани несколько тренировок, чтобы увидеть динамику.';return}
  const cutoff=chartRange===36500?0:Date.now()-chartRange*86400000;
- const points=item.entries.filter(x=>new Date(x.date).getTime()>=cutoff).map(x=>({date:new Date(x.date),weight:Math.max(...x.sets.map(y=>Number(y.weight)||0))}));
- $('chartCount').textContent=points.length+' тренировок';
- if(!points.length){$('chartInsight').textContent='За выбранный период записей нет.';return}
+ const points=item.entries.filter(x=>new Date(x.date).getTime()>=cutoff).map(x=>({date:new Date(x.date),weight:Math.max(0,...x.sets.map(y=>Number(y.weight)||0))})).filter(x=>x.weight>0);
+ 
+ if(!points.length){$('chartInsight').textContent='За выбранный период нет записей с весом.';return}
+ wrap.hidden=false;legend.hidden=false;$('chartCount').textContent='Записей: '+points.length;
  const W=canvas.width,H=canvas.height,L=48,R=18,T=20,B=42;
  const vals=points.map(p=>p.weight),min=Math.max(0,Math.floor(Math.min(...vals)-5)),max=Math.max(min+5,Math.ceil(Math.max(...vals)+5));
  const x=i=>L+(points.length===1?0:i*(W-L-R)/(points.length-1));
  const y=v=>H-B-(v-min)/(max-min)*(H-T-B);
- ctx.font='18px -apple-system, sans-serif';ctx.fillStyle='#9fb3ca';ctx.strokeStyle='#244363';ctx.lineWidth=1;
+ ctx.font='18px -apple-system, sans-serif';ctx.fillStyle='#75675b';ctx.strokeStyle='#dfd2c1';ctx.lineWidth=1;
  for(let i=0;i<4;i++){const val=min+(max-min)*i/3,yy=y(val);ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(W-R,yy);ctx.stroke();ctx.fillText(val.toFixed(0),5,yy+6)}
- ctx.strokeStyle='#55baff';ctx.lineWidth=4;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
+ ctx.strokeStyle='#a45135';ctx.lineWidth=4;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
  points.forEach((p,i)=>{if(i===0)ctx.moveTo(x(i),y(p.weight));else ctx.lineTo(x(i),y(p.weight))});ctx.stroke();
- points.forEach((p,i)=>{ctx.fillStyle='#55baff';ctx.beginPath();ctx.arc(x(i),y(p.weight),6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f4f8ff';ctx.font='16px -apple-system, sans-serif';ctx.fillText(p.weight+' кг',Math.min(W-65,Math.max(L,x(i)-24)),Math.max(17,y(p.weight)-12))});
- ctx.fillStyle='#929ba2';ctx.font='13px -apple-system, sans-serif';
+ points.forEach((p,i)=>{ctx.fillStyle='#a45135';ctx.beginPath();ctx.arc(x(i),y(p.weight),6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#593a2a';ctx.font='16px -apple-system, sans-serif';ctx.fillText(p.weight+' кг',Math.min(W-65,Math.max(L,x(i)-24)),Math.max(17,y(p.weight)-12))});
+ ctx.fillStyle='#75675b';ctx.font='13px -apple-system, sans-serif';
  points.forEach((p,i)=>{if(points.length<=8||i===0||i===points.length-1)ctx.fillText(p.date.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'}),Math.min(W-45,Math.max(L-8,x(i)-22)),H-12)});
  const first=points[0].weight,last=points[points.length-1].weight,delta=last-first;
  $('chartInsight').textContent=points.length===1?'Пока одна запись. Добавь следующие тренировки для сравнения.':`Изменение максимального рабочего веса за период: ${delta>0?'+':''}${delta.toFixed(1)} кг. Последний максимум: ${last} кг.`;
 }
 
-
-const muscleGroups=[['chest','Грудь'],['back','Спина'],['shoulders','Плечи'],['biceps','Бицепс'],['triceps','Трицепс'],['legs','Ноги'],['glutes','Ягодицы'],['calves','Икры'],['core','Пресс']].map(([id,label])=>({id,label}));
-const exerciseCatalog=[["chest", "Жим штанги лёжа", "Barbell Bench Press", "Штанга", "Ляг на скамью, сведи лопатки и поставь стопы на пол.", "Опускай гриф к середине груди и выжимай вверх.", "Не отбивай гриф; работай с контролем."], ["chest", "Жим гантелей лёжа", "Dumbbell Bench Press", "Гантели", "Ляг на скамью, удерживай гантели над грудью.", "Опускай гантели по сторонам груди и выжимай вверх.", "Не сталкивай гантели резко."], ["chest", "Жим на наклонной скамье", "Incline Bench Press", "Штанга", "Установи небольшой наклон скамьи, сведи лопатки.", "Опускай гриф к верхней части груди и выжимай.", "Не делай чрезмерный наклон."], ["chest", "Сведение рук в кроссовере", "Cable Crossover", "Блоки", "Встань между блоками, слегка наклони корпус.", "Своди рукояти перед собой и медленно возвращай.", "Не раскачивайся."], ["chest", "Отжимания", "Push-Up", "Собственный вес", "Поставь ладони немного шире плеч, выстрой тело в линию.", "Опускай грудь к полу и оттолкнись обратно.", "Не провисай в пояснице."], ["back", "Тяга верхнего блока", "Lat Pulldown", "Верхний блок", "Сядь и зафиксируй бёдра под валиками.", "Тяни рукоять к верхней части груди и плавно верни.", "Не тяни за голову."], ["back", "Тяга штанги в наклоне", "Barbell Bent Over Row", "Штанга", "Наклони корпус с ровной спиной, колени слегка согнуты.", "Тяни гриф к животу и подконтрольно опускай.", "Не округляй спину."], ["back", "Тяга гантели одной рукой", "Dumbbell One Arm Row", "Гантель", "Упрись рукой и коленом в скамью.", "Тяни гантель к тазу и медленно опускай.", "Не разворачивай корпус."], ["back", "Горизонтальная тяга блока", "Seated Cable Row", "Нижний блок", "Сядь устойчиво и возьми рукоять.", "Потяни рукоять к животу, затем вытяни руки.", "Не раскачивайся."], ["back", "Подтягивания", "Pull-Up", "Турник", "Возьмись за перекладину и стабилизируй корпус.", "Подтянись и плавно опустись.", "При необходимости используй резину или гравитрон."], ["shoulders", "Жим гантелей сидя", "Dumbbell Shoulder Press", "Гантели", "Сядь с опорой спины, держи гантели у плеч.", "Выжми гантели вверх и опусти.", "Не переразгибай поясницу."], ["shoulders", "Махи гантелями в стороны", "Dumbbell Lateral Raise", "Гантели", "Встань прямо, слегка согни локти.", "Подними руки до уровня плеч и медленно опусти.", "Не раскачивай корпус."], ["shoulders", "Обратная бабочка", "Reverse Pec Deck Fly", "Тренажёр", "Сядь лицом к спинке тренажёра.", "Разведи руки назад и верни в исходное положение.", "Не переразгибай спину."], ["shoulders", "Тяга каната к лицу", "Face Pull", "Блок, канат", "Установи канат примерно на уровне лица.", "Потяни канат к лицу, разводя кисти, затем верни.", "Не поднимай плечи."], ["biceps", "Подъём штанги на бицепс", "Barbell Curl", "Штанга", "Встань ровно, удерживай гриф хватом снизу.", "Согни руки, подними гриф к плечам и опусти.", "Не помогай спиной."], ["biceps", "Подъём гантелей на бицепс", "Dumbbell Curl", "Гантели", "Встань прямо, руки вдоль корпуса.", "Согни локти, подними гантели и плавно опусти.", "Не раскачивайся."], ["biceps", "Молотковые сгибания", "Hammer Curl", "Гантели", "Держи гантели нейтральным хватом.", "Подними гантели к плечам и опусти.", "Не выводи локти далеко вперёд."], ["biceps", "Сгибание рук на скамье Скотта", "Preacher Curl", "Скамья Скотта", "Установи плечи на опору и возьмись за гриф снизу.", "Согни локти, подними гриф и медленно опусти.", "Не бросай вес в нижней точке."], ["triceps", "Разгибание рук на блоке", "Triceps Pushdown", "Верхний блок", "Встань перед блоком, локти прижми к корпусу.", "Разогни руки вниз и медленно верни предплечья.", "Не раскачивай корпус."], ["triceps", "Французский жим лёжа", "Lying Triceps Extension", "EZ-гриф", "Ляг на скамью, удерживай гриф над плечами.", "Согни локти, опуская гриф за голову, затем разогни.", "Контролируй вес и амплитуду."], ["triceps", "Разгибание гантели из-за головы", "Overhead Dumbbell Triceps Extension", "Гантель", "Удерживай гантель двумя руками над головой.", "Согни локти, опусти гантель за голову и выпрями руки.", "Не прогибай поясницу."], ["triceps", "Отжимания на брусьях", "Dips", "Брусья", "Удерживай корпус между брусьями, плечи опущены.", "Согни локти до комфортной глубины и выжми себя вверх.", "Не опускайся через боль в плечах."], ["legs", "Приседания со штангой", "Barbell Squat", "Штанга", "Расположи гриф на спине, поставь стопы устойчиво.", "Согни колени и таз, опустись и встань.", "Сохраняй нейтральную спину."], ["legs", "Жим ногами", "Leg Press", "Тренажёр", "Сядь в тренажёр и поставь стопы на платформу.", "Опусти платформу до комфортной глубины и выжми.", "Не отрывай таз от спинки."], ["legs", "Румынская тяга", "Romanian Deadlift", "Штанга или гантели", "Держи вес перед бёдрами, колени слегка согнуты.", "Отводи таз назад, опускай вес вдоль ног и выпрямляйся.", "Спина нейтральная."], ["legs", "Разгибание ног", "Leg Extension", "Тренажёр", "Настрой валик над голенью и сядь с опорой.", "Разогни колени и плавно опусти вес.", "Не используй рывок."], ["legs", "Сгибание ног лёжа", "Lying Leg Curl", "Тренажёр", "Ляг на тренажёр, валик размести над пятками.", "Согни колени и медленно верни ноги.", "Не поднимай таз."], ["glutes", "Ягодичный мост", "Glute Bridge", "Пол или скамья", "Ляг на спину, согни колени, стопы на полу.", "Подними таз, напряги ягодицы и опусти.", "Не переразгибай поясницу."], ["glutes", "Хип-траст", "Barbell Hip Thrust", "Скамья", "Упрись верхней частью спины в скамью.", "Подними таз, сократи ягодицы и опусти.", "Не прогибай поясницу."], ["glutes", "Отведение ноги назад в кроссовере", "Cable Glute Kickback", "Блок, манжета", "Закрепи манжету на голени, держись за опору.", "Отведи ногу назад без разворота таза.", "Не раскачивай корпус."], ["glutes", "Болгарские выпады", "Bulgarian Split Squat", "Скамья", "Поставь заднюю ногу на скамью, переднюю — впереди.", "Опустись вниз и вернись вверх.", "Сначала освой движение без веса."], ["calves", "Подъёмы на носки стоя", "Standing Calf Raise", "Тренажёр", "Встань носками на платформу, пятки свободны.", "Поднимись на носки и медленно опусти пятки.", "Не пружинь."], ["calves", "Подъёмы на носки сидя", "Seated Calf Raise", "Тренажёр", "Сядь, размести валик на бёдрах, носки на платформе.", "Поднимай пятки и медленно опускай.", "Работай в комфортной амплитуде."], ["core", "Скручивания", "Crunch", "Коврик", "Ляг на спину, согни колени.", "Приподними лопатки за счёт мышц живота и опустись.", "Не тяни голову руками."], ["core", "Планка", "Plank", "Коврик", "Встань на предплечья и носки, выстрой тело в линию.", "Удерживай положение, напрягая живот и ягодицы.", "Не провисай в пояснице."], ["core", "Подъём коленей в висе", "Hanging Knee Raise", "Турник", "Повисни на перекладине, стабилизируй корпус.", "Подтяни колени к корпусу и медленно опусти.", "Избегай раскачивания."], ["core", "Жим Паллофа", "Pallof Press", "Блок или резина", "Встань боком к блоку, удерживай рукоять у груди.", "Выжми руки вперёд, сопротивляясь повороту корпуса.", "Не разворачивай таз и плечи."]].map((x,i)=>({id:i,group:x[0],name:x[1],search:x[2],equipment:x[3],steps:x.slice(4,6),tip:x[6]}));
-let activeMuscle='chest',selectedCatalogExercise=null,exerciseDbPromise=null;
-function initCatalog(){$('muscleFilters').innerHTML=[{id:'all',label:'Все'},...muscleGroups].map(g=>`<button class="secondary small ${g.id===activeMuscle?'selected':''}" onclick="setMuscle('${g.id}')">${g.label}</button>`).join('');renderCatalog();}
-function setMuscle(id){activeMuscle=id;initCatalog();}
-function renderCatalog(){if(!$('catalogList'))return;const q=$('catalogSearch').value.trim().toLowerCase();const items=exerciseCatalog.filter(e=>(q||activeMuscle==='all'||e.group===activeMuscle)&&(!q||(e.name+' '+e.search+' '+e.equipment).toLowerCase().includes(q)));$('catalogList').innerHTML=items.map(e=>`<div class="catalog-item" onclick="openExercise(${e.id})"><div><b>${e.name}</b><small>${muscleGroups.find(g=>g.id===e.group).label} · ${e.equipment}</small></div><span class="muted">›</span></div>`).join('')||'<div class="empty">Ничего не найдено.</div>';}
-async function loadExerciseDb(){if(!exerciseDbPromise)exerciseDbPromise=fetch('https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/dist/exercises.json').then(r=>{if(!r.ok)throw Error('db');return r.json();});return exerciseDbPromise;}
-async function openExercise(id){const e=exerciseCatalog.find(x=>x.id===id);if(!e)return;selectedCatalogExercise=e;$('exerciseDetail').style.display='block';$('detailName').textContent=e.name;$('detailTags').innerHTML=`<span class="tag">${muscleGroups.find(g=>g.id===e.group).label}</span><span class="tag">${e.equipment}</span>`;$('detailInstructions').innerHTML=e.steps.map(t=>`<li>${t}</li>`).join('');$('detailTip').textContent='Подсказка: '+e.tip;$('detailImages').className='exercise-visual';$('detailImages').innerHTML='<div style="grid-column:1/-1;padding:35px;color:#555;text-align:center">Загружаем иллюстрацию…</div>';$('exerciseDetail').scrollIntoView({behavior:'smooth',block:'start'});try{const db=await loadExerciseDb();const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');const match=db.find(x=>norm(x.name)===norm(e.search))||db.find(x=>norm(x.name).includes(norm(e.search))||norm(e.search).includes(norm(x.name)));if(match&&match.images&&match.images.length){const urls=match.images.slice(0,2).map(path=>'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/'+String(path).split('/').filter(p=>p&&p!=='.'&&p!=='..').map(encodeURIComponent).join('/'));$('detailImages').className='exercise-visual'+(urls.length===1?' single':'');$('detailImages').innerHTML=urls.map(url=>`<img src="${url}" alt="${e.name}" loading="lazy" onerror="this.style.display='none'">`).join('');$('detailImageNote').textContent=urls.length>1?'Начальная и конечная позиции движения.':'Иллюстрация упражнения.';}else{$('detailImages').className='exercise-visual single';$('detailImages').textContent='Иллюстрация для этого варианта пока не найдена. Техника выполнения доступна ниже.';}}catch(err){$('detailImages').className='exercise-visual single';$('detailImages').textContent='Нет соединения с библиотекой изображений. Техника выполнения доступна ниже.';}}
-function closeExerciseDetail(){$('exerciseDetail').style.display='none';selectedCatalogExercise=null;}
-function addSelectedExercise(){if(!selectedCatalogExercise)return;showPage('workout');addExercise(selectedCatalogExercise.name,3,10,'');$('exerciseList').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'});}
 
 function saveMeasure(){let weight=Number($('bodyWeight').value),waist=Number($('waist').value);if(!weight&&!waist){alert('Заполни хотя бы одно поле.');return}data.measures.unshift({date:new Date().toISOString(),weight:weight||null,waist:waist||null});persist();$('bodyWeight').value='';$('waist').value=''}
 function setTimer(s){timerSeconds=s;updateTimer()}
@@ -384,5 +368,7 @@ render();renderNutrition();
 
 </script>
 <script src="free-bridge.js"></script>
-<script src="upgrade.js"></script>
+<script src="exercise-data.js"></script>
+<script src="picker.js"></script>
+<script src="history-ui.js"></script>
 </body></html>
