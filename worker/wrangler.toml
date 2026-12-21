@@ -1,0 +1,6 @@
+name = "peak-fatsecret"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+APP_URL = "https://chuvatkin1-blip.github.io/Peak/"
