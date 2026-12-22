@@ -1,0 +1,7 @@
+#exerciseList .muscle-heading{display:flex;align-items:center;gap:9px;margin:18px 0 4px;padding:10px 0 8px;border-bottom:1px solid #d6bea4}
+#exerciseList .muscle-heading h3{margin:0;color:#71432e;font:500 23px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.4px}
+#exerciseList .muscle-heading:before{content:"";width:4px;height:20px;flex:none;border-radius:4px;background:linear-gradient(#c17a51,#98472f)}
+#exerciseList .muscle-count{font-size:12px;color:#795c47}
+#exerciseList .group-add{margin-left:auto;white-space:nowrap}
+#exerciseList .muscle-heading+.exercise{border-top:0}
+#exerciseList .muscle-choice{margin-top:8px;font-size:13px}
