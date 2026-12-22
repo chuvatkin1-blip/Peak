@@ -100,6 +100,42 @@ export default {
         const session=await seal(access,env,'diary-session',30*86400);
         return response(null,302,{Location:target+'#peak_session='+encodeURIComponent(session),'Set-Cookie':cookie('',0),'Referrer-Policy':'no-referrer'});
       }
+      if(url.pathname==='/v1/health') {
+        const healthCors={'Access-Control-Allow-Origin':origin,'Vary':'Origin','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type','Access-Control-Max-Age':'600'};
+        if(req.headers.get('Origin') && req.headers.get('Origin')!==origin) return json({error:'origin'},403);
+        if(req.method==='OPTIONS') return response(null,204,healthCors);
+        const auth=(req.headers.get('Authorization')||'').replace(/^Bearer /,'');
+        if(!env.HEALTH_SYNC_TOKEN || auth.length<32 || auth!==env.HEALTH_SYNC_TOKEN) return json({error:'unauthorized'},401,healthCors);
+        if(!env.HEALTH_SYNC) return json({error:'storage_not_configured'},503,healthCors);
+        const validDate=d=>/^\\d{4}-\\d{2}-\\d{2}$/.test(d||'') && Number.isFinite(Date.parse(d+'T00:00:00Z')) && new Date(Date.parse(d+'T00:00:00Z')).toISOString().slice(0,10)===d;
+        if(req.method==='GET') {
+          const date=url.searchParams.get('date');
+          if(!validDate(date)) return json({error:'date'},400,healthCors);
+          const record=await env.HEALTH_SYNC.get(date,'json');
+          return json({record:record||null},200,healthCors);
+        }
+        if(req.method==='POST') {
+          const length=Number(req.headers.get('Content-Length')||0);
+          if(length>4096) return json({error:'too_large'},413,healthCors);
+          let body; try {body=await req.json();} catch {return json({error:'json'},400,healthCors);}
+          if(!body || !validDate(body.date)) return json({error:'date'},400,healthCors);
+          const record={date:body.date};
+          for(const key of ['active','resting','steps','sleepHours']) {
+            const v=body[key];
+            if(v===null || v===undefined || v==='') continue;
+            if(typeof v!=='number' || !Number.isFinite(v) || v<0) return json({error:'value'},400,healthCors);
+            if(key==='sleepHours' && v>24) return json({error:'sleep'},400,healthCors);
+            if(key==='steps' && !Number.isInteger(v)) return json({error:'steps'},400,healthCors);
+            record[key]=v;
+          }
+          if(record.active===undefined || record.resting===undefined || record.steps===undefined) return json({error:'missing_fields'},400,healthCors);
+          record.total=record.active+record.resting;
+          record.updatedAt=new Date().toISOString();
+          await env.HEALTH_SYNC.put(body.date,JSON.stringify(record),{expirationTtl:60*60*24*400});
+          return json({ok:true,record},200,healthCors);
+        }
+        return json({error:'method'},405,healthCors);
+      }
       if(url.pathname==='/v1/diary') {
         if(req.headers.get('Origin')!==origin) return json({error:'origin'},403);
         if(req.method==='OPTIONS') return response(null,204,cors);
