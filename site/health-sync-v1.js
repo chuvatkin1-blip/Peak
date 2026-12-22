@@ -5,7 +5,7 @@
   card.className='card';
   card.innerHTML=`
     <div class="row"><h2 style="margin:0">Apple Health</h2><span class="pill">СИНХРОНИЗАЦИЯ</span></div>
-    <p class="note">Автоматический импорт активности и сна из iPhone. Данные поступают через персональную автоматизацию iOS и сохраняются на сервере PEAK.</p>
+    <p class="note">Автоматический импорт активности и шагов из iPhone. Сон можно добавить после настройки и проверки фаз сна. Данные поступают через персональную автоматизацию iOS и сохраняются на сервере PEAK.</p>
     <label for="peakHealthToken">Ключ синхронизации</label>
     <input id="peakHealthToken" type="password" autocomplete="off" placeholder="Вставь ключ из настройки сервера">
     <button class="secondary wide" id="peakHealthSave" style="margin-top:9px">Сохранить ключ</button>
