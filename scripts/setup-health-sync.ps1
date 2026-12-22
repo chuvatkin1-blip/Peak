@@ -10,14 +10,16 @@ Write-Host "`n[1/4] Checking Wrangler..." -ForegroundColor Cyan
 npx wrangler --version
 if ($LASTEXITCODE -ne 0) { throw "Wrangler could not start. Install Node.js, then retry." }
 
-Write-Host "`n[2/4] Creating the KV namespace..." -ForegroundColor Cyan
-Write-Host "If a namespace named HEALTH_SYNC already exists, do not create a duplicate; use its existing ID instead."
-npx wrangler kv namespace create HEALTH_SYNC
-if ($LASTEXITCODE -ne 0) {
-  throw "Namespace creation failed. If HEALTH_SYNC already exists, get its ID with: npx wrangler kv namespace list"
+Write-Host "`n[2/4] Preparing the KV namespace..." -ForegroundColor Cyan
+$existing = Read-Host "Does a HEALTH_SYNC namespace already exist in this Cloudflare account? (y/N)"
+if ($existing -match "^(y|yes)$") {
+  Write-Host "Get its id with: npx wrangler kv namespace list"
+  $kvId = Read-Host "Paste the existing HEALTH_SYNC namespace id"
+} else {
+  npx wrangler kv namespace create HEALTH_SYNC
+  if ($LASTEXITCODE -ne 0) { throw "Namespace creation failed. Check Cloudflare login and try again." }
+  $kvId = Read-Host "`nPaste the namespace id shown above"
 }
-
-$kvId = Read-Host "`nPaste the namespace id shown above"
 if ($kvId -notmatch "^[a-fA-F0-9]{32}$") { throw "That does not look like a Cloudflare KV namespace ID (32 hex characters)." }
 
 $tomlPath = ".\worker\wrangler.toml"
