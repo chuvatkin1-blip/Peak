@@ -1,5 +1,5 @@
-const CACHE='peak-field-v8-1';
-const SHELL=["./studio-v8-1.css","./terrain-v8-1.svg","./mark-v8.svg","./icon-v8-180.png","./icon-v8-192.png","./icon-v8-512.png","./", "./index.html", "./free-bridge-v6.js", "./exercise-data.js", "./picker.js", "./history-v5.js", "./muscle-groups.js", "./groups.css", "./warm.css", "./mark-warm.svg", "./manifest.webmanifest", "./icon-warm-180.png", "./icon-warm-192.png", "./icon-warm-512.png"];
+const CACHE='peak-landscape-v9-1';
+const SHELL=["./finish-v9-1.css","./landscape-v9.svg","./studio-v8-1.css","./terrain-v8-1.svg","./mark-v8.svg","./icon-v8-180.png","./icon-v8-192.png","./icon-v8-512.png","./", "./index.html", "./free-bridge-v6.js", "./exercise-data.js", "./picker.js", "./history-v5.js", "./muscle-groups.js", "./groups.css", "./warm.css", "./mark-warm.svg", "./manifest.webmanifest", "./icon-warm-180.png", "./icon-warm-192.png", "./icon-warm-512.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('peak-free-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

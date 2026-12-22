@@ -82,23 +82,43 @@ select option{background:#09182a;color:#fff}
 <link rel="stylesheet" href="./warm.css">
 <link rel="stylesheet" href="./groups.css">
 <link rel="stylesheet" href="./studio-v8-1.css">
+<link rel="stylesheet" href="./finish-v9-1.css">
 </head>
 <body>
 <header><div class="brand"><img src="./mark-v8.svg" alt="Логотип PEAK"><div>PEAK <span>PROJECT</span></div></div><span class="header-caption">Личный журнал</span></header>
 <main>
 <section class="page active" id="home">
-  <div class="peak-hero"><div class="eyebrow">ЛИЧНЫЙ ЖУРНАЛ</div>
-  <h1>Тренировочный журнал</h1><p>Тренировки, питание и прогресс в одном месте.</p></div>
+  <div class="peak-hero">
+    <div class="hero-art" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="eyebrow">ЛИЧНЫЙ ЖУРНАЛ</div>
+      <h1>Тренировочный журнал</h1>
+      <p>Записывай тренировки и следи за своим прогрессом.</p>
+      <div class="hero-actions">
+        <button class="primary" onclick="showPage('workout')">Начать тренировку</button>
+        <button class="secondary" onclick="showPage('progress')">Прогресс</button>
+      </div>
+    </div>
+  </div>
+  <div class="section-label"><h2>Сводка</h2><span>За всё время</span></div>
   <div class="stats">
-    <div class="stat"><span class="stat-index">01</span><small>Тренировок всего</small><strong id="totalWorkouts">0</strong></div>
-    <div class="stat"><span class="stat-index">02</span><small>Упражнений записано</small><strong id="totalSets">0</strong></div>
+    <div class="stat"><span class="stat-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10"/></svg></span><small>Тренировок всего</small><strong id="totalWorkouts">0</strong></div>
+    <div class="stat"><span class="stat-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-5 4 3 5-8"/></svg></span><small>Упражнений записано</small><strong id="totalSets">0</strong></div>
   </div>
-  <div class="eyebrow">БЫСТРЫЙ СТАРТ</div>
-  <div class="card">
-    <div class="row"><div><span class="pill">СЕГОДНЯ</span><h2 style="margin:10px 0 4px">Новая тренировка</h2><div class="muted" style="font-size:13px">Добавь упражнения и запиши подходы</div></div></div>
-    <button class="primary wide" style="margin-top:16px" onclick="showPage('workout')">Начать тренировку</button>
+  <div class="home-lower">
+    <div>
+      <div class="section-label"><h2>Быстрый доступ</h2></div>
+      <div class="quick-grid">
+        <button class="quick-tile" onclick="showPage('workout')"><span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10"/></svg></span>Тренировка</button>
+        <button class="quick-tile" onclick="showPage('nutrition')"><span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-4-9-8-7-13 5 0 7 3 7 8 0-7 3-11 8-12 1 7-2 12-8 17Z"/></svg></span>Питание</button>
+        <button class="quick-tile" onclick="showPage('progress')"><span class="quick-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-5 4 3 5-8"/></svg></span>Прогресс</button>
+      </div>
+    </div>
+    <div>
+      <div class="section-label"><h2>Последние записи</h2></div>
+      <div class="card" id="recent"><div class="empty">Пока нет тренировок. Первая запись появится здесь.</div></div>
+    </div>
   </div>
-  <div class="eyebrow">ПОСЛЕДНИЕ ЗАПИСИ</div><div class="card" id="recent"><div class="empty">Пока нет тренировок. Первая запись появится здесь.</div></div>
 </section>
 <section class="page" id="workout">
   <div class="eyebrow">ТРЕНИРОВОЧНЫЙ ДНЕВНИК</div><h1>Тренировка</h1>
