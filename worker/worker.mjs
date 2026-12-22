@@ -107,7 +107,7 @@ export default {
         const auth=(req.headers.get('Authorization')||'').replace(/^Bearer /,'');
         if(!env.HEALTH_SYNC_TOKEN || auth.length<32 || auth!==env.HEALTH_SYNC_TOKEN) return json({error:'unauthorized'},401,healthCors);
         if(!env.HEALTH_SYNC) return json({error:'storage_not_configured'},503,healthCors);
-        const validDate=d=>/^\\d{4}-\\d{2}-\\d{2}$/.test(d||'') && Number.isFinite(Date.parse(d+'T00:00:00Z')) && new Date(Date.parse(d+'T00:00:00Z')).toISOString().slice(0,10)===d;
+        const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'') && Number.isFinite(Date.parse(d+'T00:00:00Z')) && new Date(Date.parse(d+'T00:00:00Z')).toISOString().slice(0,10)===d;
         if(req.method==='GET') {
           const date=url.searchParams.get('date');
           if(!validDate(date)) return json({error:'date'},400,healthCors);
