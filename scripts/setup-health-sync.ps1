@@ -39,8 +39,8 @@ $token = ([BitConverter]::ToString($bytes)).Replace("-", "").ToLowerInvariant()
 Write-Host "`nCOPY THIS TOKEN NOW. Do not send it in chat or commit it to GitHub:" -ForegroundColor Yellow
 Write-Host $token -ForegroundColor Yellow
 Write-Host "`nWhen Wrangler asks for the secret value, paste the token above."
-npx wrangler secret put HEALTH_SYNC_TOKEN
-if ($LASTEXITCODE -ne 0) { throw "Secret upload failed. Re-run: npx wrangler secret put HEALTH_SYNC_TOKEN" }
+npx wrangler secret put HEALTH_SYNC_TOKEN --config .\worker\wrangler.toml
+if ($LASTEXITCODE -ne 0) { throw "Secret upload failed. Re-run: npx wrangler secret put HEALTH_SYNC_TOKEN --config .\worker\wrangler.toml" }
 
 Write-Host "`n[4/4] Deploying the Worker..." -ForegroundColor Cyan
 npx wrangler deploy --config .\worker\wrangler.toml
