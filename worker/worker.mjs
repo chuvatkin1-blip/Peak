@@ -84,7 +84,7 @@ export default {
       if(!env.FATSECRET_CONSUMER_KEY || !env.FATSECRET_CONSUMER_SECRET || !env.SESSION_KEY) throw Error('configuration');
       const cors={'Access-Control-Allow-Origin':origin,'Vary':'Origin','Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Authorization','Access-Control-Max-Age':'600'};
       if(url.pathname==='/oauth/start' && req.method==='GET') {
-        const r=await signedFetch('POST',requestToken,env,'','',{oauth_callback:url.origin+'/oauth/callback'});
+        const r=await signedFetch('POST',requestToken,env,'','',{oauth_callback:new URL(target).origin+'/oauth/callback'});
         const t=parseToken(await r.text());
         const state=await seal(t,env,'oauth-state',600);
         return response(null,302,{Location:'https://authentication.fatsecret.com/oauth/authorize?oauth_token='+pct(t.token),'Set-Cookie':cookie(state,600),'Referrer-Policy':'no-referrer'});
