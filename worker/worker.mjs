@@ -61,7 +61,10 @@ function json(body,status,headers) {
 }
 async function signedFetch(method,url,env,token='',secret='',extra={}) {
   const authorization=await oauthHeader(method,url,env,token,secret,extra);
-  const r=await fetch(url,{method,headers:{Authorization:authorization,Accept:'application/json, application/x-www-form-urlencoded'},redirect:'error'});
+  const params=authorization.slice(6).split(', ').map(p=>p.replace(/="([^"]*)"$/,'=$1')).join('&');
+  const target=method==='GET'?url+(url.includes('?')?'&':'?')+params:url;
+  const options=method==='POST'?{method,headers:{'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json, application/x-www-form-urlencoded'},body:params,redirect:'manual'}:{method,headers:{Accept:'application/json, application/x-www-form-urlencoded'},redirect:'manual'};
+  const r=await fetch(target,options);
   if(!r.ok) throw Error('upstream');
   return r;
 }
