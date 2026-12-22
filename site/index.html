@@ -84,6 +84,7 @@ select option{background:#09182a;color:#fff}
 <link rel="stylesheet" href="./groups-v11.css">
 <link rel="stylesheet" href="./studio-v8-1.css">
 <link rel="stylesheet" href="./finish-v9-1.css">
+<link rel="stylesheet" href="./health-balance-v12.css">
 </head>
 <body>
 <header><div class="brand"><img src="./mark-v8.svg" alt="Логотип PEAK"><div>PEAK <span>PROJECT</span></div></div><span class="header-caption">Личный журнал</span></header>
@@ -376,6 +377,12 @@ function normalizeData(raw){
  const e=raw.energy||{},a=raw.activity||{},t=raw.nutritionTargets||{};
  out.energy={phase:['maintenance','surplus','deficit'].includes(e.phase)?e.phase:'maintenance',date:date(e.date),resting:num(e.resting),active:num(e.active),goalDelta:num(e.goalDelta)};
  out.activity={date:date(a.date),steps:num(a.steps),minutes:num(a.minutes)};
+ out.healthDays={};
+ for(const [day,r] of Object.entries(raw.healthDays||{})){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!r||typeof r!=='object')continue;
+  const clean={};for(const k of ['total','active','resting','steps','sleepHours'])clean[k]=optional(r[k]);
+  out.healthDays[day]=clean;
+ }
  out.nutritionTargets={kcal:num(t.kcal),protein:num(t.protein),fat:num(t.fat),carbs:num(t.carbs)};
  return out;
 }
@@ -396,4 +403,5 @@ render();renderNutrition();
 <script src="picker-v11.js"></script>
 <script src="history-v5.js"></script>
 <script src="muscle-groups-v11.js"></script>
+<script src="health-balance-v12.js"></script>
 </body></html>

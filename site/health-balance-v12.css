@@ -1,0 +1,11 @@
+.health-panel .health-eyebrow{font-size:10px;font-weight:750;letter-spacing:1.6px;color:var(--muted);margin-bottom:5px}
+.health-panel h2{margin-bottom:0}
+.health-panel #healthDate{width:auto;max-width:145px;font-size:12px;padding:8px}
+.health-delta{font:500 36px/1.2 Georgia,serif;letter-spacing:-1px;margin-top:18px}
+.health-delta[data-kind=plus]{color:#98613d}.health-delta[data-kind=minus]{color:#6b7561}
+.health-details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+.health-details summary{cursor:pointer;font-weight:700}
+.health-details li{margin:8px 0}.health-details ol{padding-left:22px}
+.health-code,.health-panel textarea{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel2);color:var(--text);font-size:12px;width:100%}
+.health-foot{font-size:12px;color:var(--muted);margin-bottom:0}
+.health-day{margin-top:7px;text-align:left}
