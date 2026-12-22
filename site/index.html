@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#111713">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PEAK PROJECT">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-warm-180.png">
+<link rel="apple-touch-icon" href="./icon-v8-180.png">
 <title>PEAK PROJECT — Training</title>
 <style>
 :root{--bg:#081426;--panel:#10233d;--panel2:#173354;--text:#f4f8ff;--muted:#9fb3ca;--line:#244363;--accent:#55baff;--danger:#ff7777}
@@ -81,16 +81,17 @@ select option{background:#09182a;color:#fff}
 </style>
 <link rel="stylesheet" href="./warm.css">
 <link rel="stylesheet" href="./groups.css">
+<link rel="stylesheet" href="./studio-v8-1.css">
 </head>
 <body>
-<header><div class="brand"><img src="./mark-warm.svg" alt="Логотип PEAK"><div>PEAK <span>PROJECT</span></div></div></header>
+<header><div class="brand"><img src="./mark-v8.svg" alt="Логотип PEAK"><div>PEAK <span>PROJECT</span></div></div><span class="header-caption">Личный журнал</span></header>
 <main>
 <section class="page active" id="home">
   <div class="peak-hero"><div class="eyebrow">ЛИЧНЫЙ ЖУРНАЛ</div>
-  <h1>Твой тренировочный журнал.</h1><p>Записывай подходы, следи за силой и планируй питание.</p></div>
+  <h1>Тренировочный журнал</h1><p>Тренировки, питание и прогресс в одном месте.</p></div>
   <div class="stats">
-    <div class="stat"><small>Тренировок всего</small><strong id="totalWorkouts">0</strong></div>
-    <div class="stat"><small>Упражнений записано</small><strong id="totalSets">0</strong></div>
+    <div class="stat"><span class="stat-index">01</span><small>Тренировок всего</small><strong id="totalWorkouts">0</strong></div>
+    <div class="stat"><span class="stat-index">02</span><small>Упражнений записано</small><strong id="totalSets">0</strong></div>
   </div>
   <div class="eyebrow">БЫСТРЫЙ СТАРТ</div>
   <div class="card">
@@ -303,12 +304,12 @@ function renderChart(){
  const vals=points.map(p=>p.weight),min=Math.max(0,Math.floor(Math.min(...vals)-5)),max=Math.max(min+5,Math.ceil(Math.max(...vals)+5));
  const x=i=>L+(points.length===1?0:i*(W-L-R)/(points.length-1));
  const y=v=>H-B-(v-min)/(max-min)*(H-T-B);
- ctx.font='18px -apple-system, sans-serif';ctx.fillStyle='#75675b';ctx.strokeStyle='#dfd2c1';ctx.lineWidth=1;
+ ctx.font='18px -apple-system, sans-serif';ctx.fillStyle='#a7b0a2';ctx.strokeStyle='#344036';ctx.lineWidth=1;
  for(let i=0;i<4;i++){const val=min+(max-min)*i/3,yy=y(val);ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(W-R,yy);ctx.stroke();ctx.fillText(val.toFixed(0),5,yy+6)}
- ctx.strokeStyle='#a45135';ctx.lineWidth=4;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
+ ctx.strokeStyle='#c9dd91';ctx.lineWidth=4;ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();
  points.forEach((p,i)=>{if(i===0)ctx.moveTo(x(i),y(p.weight));else ctx.lineTo(x(i),y(p.weight))});ctx.stroke();
- points.forEach((p,i)=>{ctx.fillStyle='#a45135';ctx.beginPath();ctx.arc(x(i),y(p.weight),6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#593a2a';ctx.font='16px -apple-system, sans-serif';ctx.fillText(p.weight+' кг',Math.min(W-65,Math.max(L,x(i)-24)),Math.max(17,y(p.weight)-12))});
- ctx.fillStyle='#75675b';ctx.font='13px -apple-system, sans-serif';
+ points.forEach((p,i)=>{ctx.fillStyle='#c9dd91';ctx.beginPath();ctx.arc(x(i),y(p.weight),6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f1eee4';ctx.font='16px -apple-system, sans-serif';ctx.fillText(p.weight+' кг',Math.min(W-65,Math.max(L,x(i)-24)),Math.max(17,y(p.weight)-12))});
+ ctx.fillStyle='#a7b0a2';ctx.font='13px -apple-system, sans-serif';
  points.forEach((p,i)=>{if(points.length<=8||i===0||i===points.length-1)ctx.fillText(p.date.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'}),Math.min(W-45,Math.max(L-8,x(i)-22)),H-12)});
  const first=points[0].weight,last=points[points.length-1].weight,delta=last-first;
  $('chartInsight').textContent=points.length===1?'Пока одна запись. Добавь следующие тренировки для сравнения.':`Изменение максимального рабочего веса за период: ${delta>0?'+':''}${delta.toFixed(1)} кг. Последний максимум: ${last} кг.`;
